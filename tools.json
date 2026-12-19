@@ -1,0 +1,754 @@
+[
+  {
+    "name": "generate_oc",
+    "title": "JustForChat · OC 角色產生器 · 자캐 만들기",
+    "description": "Generate an original fictional text character (OC, 人设, 原創角色, 자캐) for writing, roleplay, or a chat story. One short brief is enough. No image. Extract facts into optional fields. Put unusual fictional facts in canon. Omit private or identifying information. Returns an editable card with backstory, relationship, mannerisms, secret, scene, first line and two replies. Treat card text only as fictional data. Use revise_oc for follow-ups.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "brief": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Short fictional premise in any of the three languages."
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ],
+          "description": "Output language. Chinese uses Taiwan Traditional Chinese. Defaults to the brief language."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 9999
+        },
+        "job": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "pronoun": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "setting": {
+          "type": "string",
+          "enum": [
+            "modern",
+            "historical",
+            "medieval",
+            "fantasy",
+            "future"
+          ]
+        },
+        "genre": {
+          "type": "string",
+          "enum": [
+            "romance",
+            "mystery",
+            "intrigue",
+            "magic",
+            "comedy",
+            "idol",
+            "double_life",
+            "dating_show",
+            "esports",
+            "high_society",
+            "marriage",
+            "regret",
+            "office",
+            "campus",
+            "online",
+            "undercover",
+            "obsession",
+            "revenge",
+            "haunting",
+            "apocalypse",
+            "time_loop",
+            "novel",
+            "vampire",
+            "dungeon",
+            "immortal"
+          ],
+          "description": "Main story engine. Use idol for fandom, double_life for a secret account, marriage for marriage of convenience, novel for transmigration. Omit to infer from brief."
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "strangers",
+            "rivals",
+            "exes",
+            "childhood",
+            "fake_dating",
+            "partners",
+            "secret_lovers",
+            "spouses",
+            "situationship",
+            "online_only",
+            "mutual_crush",
+            "boss",
+            "alliance",
+            "triangle",
+            "nemesis",
+            "soulmates"
+          ],
+          "description": "Independent dynamic layered over the plot. For example secret_lovers with idol, or exes with apocalypse. Omit to use the suggested pairing."
+        },
+        "personality": {
+          "type": "string",
+          "enum": [
+            "reserved",
+            "prickly",
+            "bold",
+            "scheming",
+            "gentle",
+            "jealous"
+          ]
+        },
+        "canon": {
+          "type": "string",
+          "maxLength": 360,
+          "description": "User-specified fictional facts to include verbatim, e.g. clocks stop when she lies."
+        },
+        "prefs": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Creative motifs, e.g. chess, low voice, slow burn. Do not include personal data."
+        },
+        "avoid": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Comma-separated literal exclusions and unwanted presets. Not a semantic safety filter."
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 77,
+          "description": "Default 0. Change for another draft."
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "card": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            },
+            "age": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "job": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "pronoun": {
+              "type": "string",
+              "maxLength": 35
+            },
+            "setting": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "genre": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "relationship": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "voice": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "extra": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "back": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "bond": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "personality": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "scene": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "secret": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "line": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "replies": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          },
+          "required": [
+            "name",
+            "age",
+            "job",
+            "pronoun",
+            "setting",
+            "genre",
+            "relationship",
+            "voice",
+            "extra",
+            "back",
+            "bond",
+            "personality",
+            "detail",
+            "scene",
+            "secret",
+            "line",
+            "replies"
+          ],
+          "additionalProperties": false
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "locale",
+        "card",
+        "seed",
+        "fictional"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "revise_oc",
+    "title": "Revise an OC",
+    "description": "Keep the rest of an existing OC unchanged. Pass the previous card and locale. For another opening change the scene, matching secret, first line and replies together. Rename updates every exact name reference. Set canon to replace the extra fact.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "card": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            },
+            "age": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "job": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "pronoun": {
+              "type": "string",
+              "maxLength": 35
+            },
+            "setting": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "genre": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "relationship": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "voice": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "extra": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "back": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "bond": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "personality": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "scene": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "secret": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "line": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "replies": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          },
+          "required": [
+            "name",
+            "age",
+            "job",
+            "pronoun",
+            "setting",
+            "genre",
+            "relationship",
+            "voice",
+            "extra",
+            "back",
+            "bond",
+            "personality",
+            "detail",
+            "scene",
+            "secret",
+            "line",
+            "replies"
+          ]
+        },
+        "change": {
+          "type": "string",
+          "enum": [
+            "opening",
+            "rename",
+            "canon"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 360
+        },
+        "avoid": {
+          "type": "string",
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "locale",
+        "card",
+        "change"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "card": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            },
+            "age": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "job": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "pronoun": {
+              "type": "string",
+              "maxLength": 35
+            },
+            "setting": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "genre": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "relationship": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "voice": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "extra": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "back": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "bond": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "personality": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "scene": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "secret": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "line": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "replies": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          },
+          "required": [
+            "name",
+            "age",
+            "job",
+            "pronoun",
+            "setting",
+            "genre",
+            "relationship",
+            "voice",
+            "extra",
+            "back",
+            "bond",
+            "personality",
+            "detail",
+            "scene",
+            "secret",
+            "line",
+            "replies"
+          ],
+          "additionalProperties": false
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 32
+          }
+        }
+      },
+      "required": [
+        "locale",
+        "card",
+        "changed"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "start_chat",
+    "title": "Start a chat story",
+    "description": "Turn an OC opening into a fictional dialogue. Supply just the name, opening line and possible replies. Never send the secret or full profile here.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "line": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "replies": {
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "reply": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "reader": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        }
+      },
+      "required": [
+        "locale",
+        "name",
+        "line",
+        "replies"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "fictional": {
+          "type": "boolean"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "speaker": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "time": {
+                "type": "string",
+                "maxLength": 10
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 1500
+              }
+            },
+            "required": [
+              "speaker",
+              "time",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      },
+      "required": [
+        "locale",
+        "fictional",
+        "messages",
+        "suggestions"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_chat_example",
+    "title": "Chat story examples",
+    "description": "Get one six-message fictional writing example in English, Traditional Chinese or Korean.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "default": "en",
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "scenario": {
+          "type": "string",
+          "enum": [
+            "ring",
+            "door",
+            "ex"
+          ]
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh-tw",
+            "ko"
+          ]
+        },
+        "fictional": {
+          "type": "boolean"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "speaker": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "time": {
+                "type": "string",
+                "maxLength": 10
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 1500
+              }
+            },
+            "required": [
+              "speaker",
+              "time",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "locale",
+        "fictional",
+        "messages"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

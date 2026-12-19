@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "justforchat-oc": {
+      "type": "http",
+      "url": "https://justforchat.com/tools/mcp"
+    }
+  }
+}
