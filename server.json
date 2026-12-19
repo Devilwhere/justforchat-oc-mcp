@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.devilwhere/justforchat-oc-mcp",
+  "name": "io.github.Devilwhere/justforchat-oc-mcp",
   "title": "JustForChat OC Generator",
   "description": "Create original character sheets, roleplay starters and fictional chats in EN, zh-TW and KO.",
   "websiteUrl": "https://justforchat.com/tools/connect/",
