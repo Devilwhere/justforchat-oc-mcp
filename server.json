@@ -4,7 +4,7 @@
   "title": "JustForChat OC Generator",
   "description": "Create original character sheets, roleplay starters and fictional chats in EN, zh-TW and KO.",
   "websiteUrl": "https://justforchat.com/tools/connect/",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,5 +14,14 @@
   "repository": {
     "url": "https://github.com/Devilwhere/justforchat-oc-mcp",
     "source": "github"
-  }
+  },
+  "icons": [
+    {
+      "src": "https://justforchat.com/tools/oc-icon.webp",
+      "mimeType": "image/webp",
+      "sizes": [
+        "220x220"
+      ]
+    }
+  ]
 }
