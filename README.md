@@ -1,5 +1,8 @@
 # JustForChat OC Generator · Remote MCP
 
+**[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Devilwhere%2Fjustforchat-oc-mcp/versions/3.0.0)** · `io.github.Devilwhere/justforchat-oc-mcp` · `v3.0.0`  
+**Streamable HTTP** · `https://justforchat.com/tools/mcp` · [Connection guide](https://justforchat.com/tools/connect/)
+
 “Make a vampire who flinches at the sight of blood. We’ve been married for a year.”
 
 A ring touches yours. You nick your finger. Under the count’s glove, the very same cut begins to bleed.
